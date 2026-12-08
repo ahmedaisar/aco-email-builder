@@ -14,8 +14,9 @@ import {
 
 import { resetDocument } from '../../../documents/editor/EditorContext';
 
-import validateJsonStringValue from '../ImportJson/validateJsonStringValue';
 import convertHtmlToEmailBuilderJson from './convertHtmlToEmailBuilderJson';
+
+import validateJsonStringValue from '../ImportJson/validateJsonStringValue';
 
 type ImportHtmlDialogProps = {
   onClose: () => void;
@@ -30,7 +31,9 @@ export default function ImportHtmlDialog({ onClose }: ImportHtmlDialogProps) {
 
   const handleFileChange: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
     const file = event.currentTarget.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') {
       setError('Choose an .html or .htm file.');
       return;
