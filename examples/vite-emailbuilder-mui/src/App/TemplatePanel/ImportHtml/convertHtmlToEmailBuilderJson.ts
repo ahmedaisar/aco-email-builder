@@ -39,7 +39,7 @@ function padding(element: HTMLElement) {
     : values.length === 3 ? [values[0], values[1], values[2], values[1]] : values;
   const result = { ...DEFAULT_PADDING };
   sides.forEach((side, index) => {
-    const value = pixels(style.getPropertyValue(`padding-${side}')) ?? expanded[index];
+    const value = pixels(style.getPropertyValue(`padding-${side}`)) ?? expanded[index];
     if (value !== undefined) result[side] = value;
   });
   return result;
@@ -153,7 +153,7 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
               };
               ids.push(id);
             } else {
-              cells.forEach((cell) => ids.push(...convertChildren(cell)));
+              cells.forEach((cell) => ids.push(...convertCell(cell)));
             }
           });
         } else {
