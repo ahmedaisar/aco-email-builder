@@ -7,7 +7,7 @@ const FONT_FAMILY = 'MODERN_SANS' as const;
 const DEFAULT_PADDING = { top: 0, bottom: 0, right: 0, left: 0 };
 
 function safeUrl(value: string, attributeName: string) {
-  const normalized = value.trim().replace(/[\\u0000-\\u0020]+/g, '').toLowerCase();
+  const normalized = value.trim().replace(/[\u0000-\u0020]+/g, '').toLowerCase();
   if (/^(javascript|vbscript):/.test(normalized)) return false;
   if (normalized.startsWith('data:')) return attributeName === 'src' && normalized.startsWith('data:image/');
   return true;
@@ -18,21 +18,21 @@ function color(value: string | null): string | undefined {
   const input = value.trim().toLowerCase();
   if (/^#[0-9a-f]{6}$/.test(input)) return input;
   if (/^#[0-9a-f]{3}$/.test(input)) return '#' + input.slice(1).split('').map((part) => part + part).join('');
-  const rgb = input.match(/^rgba?\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)/);
+  const rgb = input.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
   if (!rgb) return undefined;
   return '#' + rgb.slice(1, 4).map((part) => Math.min(255, Number(part)).toString(16).padStart(2, '0')).join('');
 }
 
 function pixels(value: string | null): number | undefined {
   if (!value) return undefined;
-  const match = value.trim().match(/^(-?\\d+(?:\\.\\d+)?)(?:px)?$/i);
+  const match = value.trim().match(/^(-?\d+(?:\.\d+)?)(?:px)?$/i);
   return match ? Math.max(0, Number(match[1])) : undefined;
 }
 
 function padding(element: HTMLElement) {
   const style = element.style;
   const shorthand = style.padding;
-  const values = shorthand ? shorthand.split(/\\s+/).map(pixels) : [];
+  const values = shorthand ? shorthand.split(/\s+/).map(pixels) : [];
   const sides = ['top', 'right', 'bottom', 'left'] as const;
   const expanded = values.length === 1 ? [values[0], values[0], values[0], values[0]]
     : values.length === 2 ? [values[0], values[1], values[0], values[1]]
@@ -67,7 +67,7 @@ function textStyle(element: HTMLElement) {
 }
 
 function plainText(element: Element) {
-  return (element.textContent ?? '').replace(/\\s+/g, ' ').trim();
+  return (element.textContent ?? '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -120,7 +120,7 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
   const convertCell = (cell: Element): string[] => {
     const children = convertChildren(cell);
     const directText = Array.from(cell.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE)
-      .map((node) => node.textContent ?? '').join(' ').replace(/\\s+/g, ' ').trim();
+      .map((node) => node.textContent ?? '').join(' ').replace(/\s+/g, ' ').trim();
     if (directText) children.unshift(add('Text', { style: textStyle(cell as HTMLElement), props: { text: directText, markdown: false } }));
     return children;
   };
@@ -200,7 +200,7 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
         const element = child as HTMLElement;
         const nested = convertChildren(element);
         const directText = Array.from(element.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE)
-          .map((node) => node.textContent ?? '').join(' ').replace(/\\s+/g, ' ').trim();
+          .map((node) => node.textContent ?? '').join(' ').replace(/\s+/g, ' ').trim();
         if (directText) nested.unshift(add('Text', { style: textStyle(element), props: { text: directText, markdown: false } }));
         if (nested.length) ids.push(...nested);
         else if (plainText(element)) ids.push(add('Text', { style: textStyle(element), props: { text: plainText(element), markdown: false } }));
@@ -218,8 +218,9 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
     return ids;
   };
 
-  configuration.root.data.childrenIds = convertChildren(parsed.body);
-  if (!configuration.root.data.childrenIds.length) {
+  const rootChildren = convertChildren(parsed.body);
+  (configuration.root.data as { childrenIds: string[] }).childrenIds = rootChildren;
+  if (!rootChildren.length) {
     return { error: 'No editable email content was found in the supplied HTML.' };
   }
 
