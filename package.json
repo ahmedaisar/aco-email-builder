@@ -23,7 +23,8 @@
   ],
   "scripts": {
     "build": "npx tsc",
-    "test": "npx jest"
+    "test": "npx jest",
+    "build:packages": "npm run build --workspace=@usewaypoint/block-avatar --workspace=@usewaypoint/block-button --workspace=@usewaypoint/block-columns-container --workspace=@usewaypoint/block-container --workspace=@usewaypoint/block-divider --workspace=@usewaypoint/block-heading --workspace=@usewaypoint/block-html --workspace=@usewaypoint/block-image --workspace=@usewaypoint/block-spacer --workspace=@usewaypoint/block-text --workspace=@usewaypoint/document-core --workspace=@usewaypoint/email-builder"
   },
   "author": "carlos@usewaypoint.com",
   "license": "MIT",
