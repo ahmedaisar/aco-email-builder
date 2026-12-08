@@ -20,6 +20,7 @@ import ImportHtml from './ImportHtml';
 import ImportJson from './ImportJson';
 import JsonPanel from './JsonPanel';
 import MainTabsGroup from './MainTabsGroup';
+import SaveTemplate from './SaveTemplate';
 import ShareButton from './ShareButton';
 
 export default function TemplatePanel() {
@@ -55,17 +56,9 @@ export default function TemplatePanel() {
   const renderMainPanel = () => {
     switch (selectedMainTab) {
       case 'editor':
-        return (
-          <Box sx={mainBoxSx}>
-            <EditorBlock id="root" />
-          </Box>
-        );
+        return <Box sx={mainBoxSx}><EditorBlock id="root" /></Box>;
       case 'preview':
-        return (
-          <Box sx={mainBoxSx}>
-            <Reader document={document} rootBlockId="root" />
-          </Box>
-        );
+        return <Box sx={mainBoxSx}><Reader document={document} rootBlockId="root" /></Box>;
       case 'html':
         return <HtmlPanel />;
       case 'json':
@@ -92,24 +85,15 @@ export default function TemplatePanel() {
       >
         <ToggleSamplesPanelButton />
         <Stack px={2} direction="row" gap={2} width="100%" justifyContent="space-between" alignItems="center">
-          <Stack direction="row" spacing={2}>
-            <MainTabsGroup />
-          </Stack>
-          <Stack direction="row" spacing={2}>
+          <Stack direction="row" spacing={2}><MainTabsGroup /></Stack>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <SaveTemplate />
             <DownloadJson />
             <ImportJson />
             <ImportHtml />
             <ToggleButtonGroup value={selectedScreenSize} exclusive size="small" onChange={handleScreenSizeChange}>
-              <ToggleButton value="desktop">
-                <Tooltip title="Desktop view">
-                  <MonitorOutlined fontSize="small" />
-                </Tooltip>
-              </ToggleButton>
-              <ToggleButton value="mobile">
-                <Tooltip title="Mobile view">
-                  <PhoneIphoneOutlined fontSize="small" />
-                </Tooltip>
-              </ToggleButton>
+              <ToggleButton value="desktop"><Tooltip title="Desktop view"><MonitorOutlined fontSize="small" /></Tooltip></ToggleButton>
+              <ToggleButton value="mobile"><Tooltip title="Mobile view"><PhoneIphoneOutlined fontSize="small" /></Tooltip></ToggleButton>
             </ToggleButtonGroup>
             <ShareButton />
           </Stack>
