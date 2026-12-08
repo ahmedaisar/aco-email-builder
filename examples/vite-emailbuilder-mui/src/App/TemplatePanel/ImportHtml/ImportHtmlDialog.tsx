@@ -13,10 +13,9 @@ import {
 } from '@mui/material';
 
 import { resetDocument } from '../../../documents/editor/EditorContext';
+import validateJsonStringValue from '../ImportJson/validateJsonStringValue';
 
 import convertHtmlToEmailBuilderJson from './convertHtmlToEmailBuilderJson';
-
-import validateJsonStringValue from '../ImportJson/validateJsonStringValue';
 
 type ImportHtmlDialogProps = {
   onClose: () => void;
