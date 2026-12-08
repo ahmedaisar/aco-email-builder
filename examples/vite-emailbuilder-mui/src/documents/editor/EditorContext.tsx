@@ -6,6 +6,8 @@ import { TEditorConfiguration } from './core';
 
 type TValue = {
   document: TEditorConfiguration;
+  currentTemplateId: string | null;
+  currentTemplateName: string | null;
 
   selectedBlockId: string | null;
   selectedSidebarTab: 'block-configuration' | 'styles';
@@ -18,6 +20,8 @@ type TValue = {
 
 const editorStateStore = create<TValue>(() => ({
   document: getConfiguration(window.location.hash),
+  currentTemplateId: null,
+  currentTemplateName: null,
   selectedBlockId: null,
   selectedSidebarTab: 'styles',
   selectedMainTab: 'editor',
@@ -29,6 +33,14 @@ const editorStateStore = create<TValue>(() => ({
 
 export function useDocument() {
   return editorStateStore((s) => s.document);
+}
+
+export function useCurrentTemplate() {
+  return editorStateStore((s) => ({ id: s.currentTemplateId, name: s.currentTemplateName }));
+}
+
+export function setCurrentTemplate(id: string | null, name: string | null) {
+  return editorStateStore.setState({ currentTemplateId: id, currentTemplateName: name });
 }
 
 export function useSelectedBlockId() {
@@ -79,6 +91,8 @@ export function setSidebarTab(selectedSidebarTab: TValue['selectedSidebarTab']) 
 export function resetDocument(document: TValue['document']) {
   return editorStateStore.setState({
     document,
+    currentTemplateId: null,
+    currentTemplateName: null,
     selectedSidebarTab: 'styles',
     selectedBlockId: null,
   });
