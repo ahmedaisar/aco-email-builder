@@ -117,6 +117,14 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
     return element.children.length > 0 || plainText(element).length > 0 || ['img', 'hr'].includes(element.tagName.toLowerCase());
   };
 
+  const convertCell = (cell: Element): string[] => {
+    const children = convertChildren(cell);
+    const directText = Array.from(cell.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.textContent ?? '').join(' ').replace(/\\s+/g, ' ').trim();
+    if (directText) children.unshift(add('Text', { style: textStyle(cell as HTMLElement), props: { text: directText, markdown: false } }));
+    return children;
+  };
+
   const convertChildren = (parent: Element): string[] => {
     const ids: string[] = [];
     Array.from(parent.children).forEach((child) => {
@@ -128,7 +136,7 @@ export default function convertHtmlToEmailBuilderJson(value: string): TResult {
           rows.forEach((row) => {
             const cells = Array.from(row.children).filter((cell) => ['td', 'th'].includes(cell.tagName.toLowerCase()));
             if (cells.length >= 2 && cells.length <= 3) {
-              const columns = cells.map((cell) => convertChildren(cell));
+              const columns = cells.map((cell) => convertCell(cell));
               const count = columns.length as 2 | 3;
               const columnIds = [0, 1, 2].map((index) => {
                 if (index >= count) return [];
