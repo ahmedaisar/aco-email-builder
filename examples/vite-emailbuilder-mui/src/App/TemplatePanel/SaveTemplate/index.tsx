@@ -3,19 +3,20 @@ import React, { useState } from 'react';
 import { SaveOutlined } from '@mui/icons-material';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField, Tooltip } from '@mui/material';
 
-import { useCurrentTemplate, useDocument, setCurrentTemplate } from '../../../documents/editor/EditorContext';
+import { useCurrentTemplateId, useCurrentTemplateName, useDocument, setCurrentTemplate } from '../../../documents/editor/EditorContext';
 import { saveTemplate } from '../../../documents/templates/templateStorage';
 
 export default function SaveTemplate() {
   const document = useDocument();
-  const currentTemplate = useCurrentTemplate();
+  const currentTemplateId = useCurrentTemplateId();
+  const currentTemplateName = useCurrentTemplateName();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
   const handleOpen = () => {
-    setName(currentTemplate.name ?? '');
+    setName(currentTemplateName ?? '');
     setError('');
     setOpen(true);
   };
@@ -29,7 +30,7 @@ export default function SaveTemplate() {
     setSaving(true);
     setError('');
     try {
-      const saved = await saveTemplate(name, document, currentTemplate.id);
+      const saved = await saveTemplate(name, document, currentTemplateId);
       setCurrentTemplate(saved.id, saved.name);
       setOpen(false);
     } catch (err) {
