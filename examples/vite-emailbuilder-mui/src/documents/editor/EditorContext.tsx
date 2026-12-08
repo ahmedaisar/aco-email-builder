@@ -35,8 +35,12 @@ export function useDocument() {
   return editorStateStore((s) => s.document);
 }
 
-export function useCurrentTemplate() {
-  return editorStateStore((s) => ({ id: s.currentTemplateId, name: s.currentTemplateName }));
+export function useCurrentTemplateId() {
+  return editorStateStore((s) => s.currentTemplateId);
+}
+
+export function useCurrentTemplateName() {
+  return editorStateStore((s) => s.currentTemplateName);
 }
 
 export function setCurrentTemplate(id: string | null, name: string | null) {
