@@ -31,7 +31,7 @@ export default function ImportHtmlDialog({ onClose }: ImportHtmlDialogProps) {
   const handleFileChange: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
     const file = event.currentTarget.files?.[0];
     if (!file) return;
-    if (!/\\.html?$/i.test(file.name) && file.type !== 'text/html') {
+    if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') {
       setError('Choose an .html or .htm file.');
       return;
     }
