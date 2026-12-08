@@ -42,14 +42,14 @@ export default function SaveTemplate() {
 
   return (
     <>
-      <Tooltip title={currentTemplate.id ? 'Save changes to template' : 'Save template'}>
-        <IconButton onClick={handleOpen} color={currentTemplate.id ? 'primary' : 'default'}>
+      <Tooltip title={currentTemplateId ? 'Save changes to template' : 'Save template'}>
+        <IconButton onClick={handleOpen} color={currentTemplateId ? 'primary' : 'default'}>
           <SaveOutlined fontSize="small" />
         </IconButton>
       </Tooltip>
       <Dialog open={open} onClose={() => !saving && setOpen(false)} fullWidth maxWidth="xs">
         <form onSubmit={handleSave}>
-          <DialogTitle>{currentTemplate.id ? 'Update saved template' : 'Save new template'}</DialogTitle>
+          <DialogTitle>{currentTemplateId ? 'Update saved template' : 'Save new template'}</DialogTitle>
           <DialogContent>
             {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
             <TextField
@@ -65,7 +65,7 @@ export default function SaveTemplate() {
           <DialogActions>
             <Button onClick={() => setOpen(false)} disabled={saving}>Cancel</Button>
             <Button type="submit" variant="contained" disabled={saving || !name.trim()}>
-              {saving ? 'Saving…' : currentTemplate.id ? 'Update template' : 'Save template'}
+              {saving ? 'Saving…' : currentTemplateId ? 'Update template' : 'Save template'}
             </Button>
           </DialogActions>
         </form>
