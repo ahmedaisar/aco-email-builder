@@ -27,7 +27,9 @@ export default function SavedTemplates() {
 
   const handleDelete = async (event: React.MouseEvent, template: SavedTemplate) => {
     event.stopPropagation();
-    if (!window.confirm(`Delete "${template.name}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete "${template.name}"? This cannot be undone.`)) {
+      return;
+    }
     try {
       await deleteTemplate(template.id);
     } catch (err) {
