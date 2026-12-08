@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { SaveOutlined } from '@mui/icons-material';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField, Tooltip } from '@mui/material';
 
-import { useCurrentTemplateId, useCurrentTemplateName, useDocument, setCurrentTemplate } from '../../../documents/editor/EditorContext';
+import { setCurrentTemplate, useCurrentTemplateId, useCurrentTemplateName, useDocument } from '../../../documents/editor/EditorContext';
 import { saveTemplate } from '../../../documents/templates/templateStorage';
 
 export default function SaveTemplate() {
