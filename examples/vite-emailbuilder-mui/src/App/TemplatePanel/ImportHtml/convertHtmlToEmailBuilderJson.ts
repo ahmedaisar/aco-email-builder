@@ -1,3 +1,5 @@
+/* eslint-disable curly */
+
 import { EditorConfigurationSchema, TEditorConfiguration } from '../../../documents/editor/core';
 
 type TResult = { error: string; data?: undefined } | { data: TEditorConfiguration; error?: undefined };
@@ -7,7 +9,10 @@ const FONT_FAMILY = 'MODERN_SANS' as const;
 const DEFAULT_PADDING = { top: 0, bottom: 0, right: 0, left: 0 };
 
 function safeUrl(value: string, attributeName: string) {
-  const normalized = value.trim().replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+  const normalized = Array.from(value.trim())
+    .filter((character) => character.charCodeAt(0) > 32)
+    .join('')
+    .toLowerCase();
   if (/^(javascript|vbscript):/.test(normalized)) return false;
   if (normalized.startsWith('data:')) return attributeName === 'src' && normalized.startsWith('data:image/');
   return true;
